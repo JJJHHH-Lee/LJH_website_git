@@ -1,0 +1,1349 @@
+/*
+    ============================================
+    你的第一个网站 —— styles.css
+    CSS (层叠样式表) 负责定义网页的【外观】，
+    就像给房子装修——刷墙、铺地板、摆家具。
+
+    基本语法：
+    选择器 {
+        属性名: 属性值;
+        属性名: 属性值;
+    }
+
+    选择器决定"哪些元素"被美化。
+    属性和值决定"怎么美化"。
+    ============================================
+*/
+
+/* =============================================
+   第一部分：全局基础样式
+   这些样式会应用到整个页面
+   ============================================= */
+
+/*
+   通配符 * 选中页面上的【所有元素】。
+   这里做的是"重置"——清除浏览器默认的间距，
+   让我们自己来控制一切。
+*/
+* {
+    margin: 0px;      /* 外边距清零 */
+    padding: 0px;     /* 内边距清零 */
+    box-sizing: border-box;
+    /*
+        box-sizing: border-box 非常关键！
+        它让元素的宽度包含 padding 和 border。
+        举个例子：
+        - 默认情况：width: 300px + padding: 20px = 实际宽度 340px
+        - border-box：width: 300px 就是 300px，padding 在里面
+        这让布局计算变得容易得多！
+    */
+}
+
+/*
+   选中 <html> 元素，设置页面平滑滚动。
+   当你点击导航链接时，页面会平滑滚动到目标位置，
+   而不是突然跳过去。
+*/
+html {
+    scroll-behavior: smooth;
+    /*
+        试试把 smooth 改成 auto，看看区别——
+        auto 会直接跳转，smooth 会有过渡动画。
+    */
+}
+
+/*
+    选中 <body> 元素——整个页面的可见内容。
+*/
+body {
+    /*
+        font-family: 字体设置。
+        这里列了多个字体，浏览器会从左到右找第一个可用的。
+        - 'Microsoft YaHei': 微软雅黑，Windows 自带黑体
+          （中文和英文都是黑体风格，全站统一）
+        - sans-serif: 如果前面都没有，就用系统默认无衬线字体
+    */
+    font-family: 'Microsoft YaHei', sans-serif;
+
+    line-height: 1.6;
+    /*
+        line-height: 行高。
+        1.6 表示行高是字体大小的 1.6 倍。
+        这让文字之间有舒适的呼吸空间，不会挤在一起。
+    */
+
+    color: #333;
+    /*
+        color: 文字颜色。
+        #333 是深灰色（比纯黑 #000 柔和一些）。
+        颜色值可以用：
+        - 十六进制：#333、#ff0000（红色）
+        - RGB：rgb(51, 51, 51)
+        - 颜色名：red、blue、darkgray
+    */
+
+    background-color: #e2e4e7ee;
+    /* 页面背景色：浅灰白色，比纯白柔和 */
+}
+
+
+/* =============================================
+   第二部分：导航栏 (Navbar)
+   页面顶部固定的导航条
+   ============================================= */
+/*
+    导航栏下落动画 —— 从上方淡入
+*/
+@keyframes slideDown {
+    from {
+        opacity: 0;                    /* 完全透明 */
+        transform: translateY(-100%);  /* 在屏幕上方外面 */
+    }
+    to {
+        opacity: 1;                    /* 完全不透明 */
+        transform: translateY(0);      /* 回到原位 */
+    }
+}
+
+.navbar {
+    /*
+        position: fixed; —— 固定定位
+        让导航栏始终"粘"在屏幕顶部，
+        即使你向下滚动页面，它也不会消失。
+    */
+    position: fixed;
+    top: 0;          /* 距离顶部 0 像素 */
+    left: 0;         /* 距离左边 0 像素 */
+    width: 100%;     /* 宽度占满整个屏幕 */
+    animation: slideDown 1.5s ease forwards;  /* 导航栏下落动画，持续 1.5 秒 */
+    background-color: transparent;
+    /*
+        rgba(红, 绿, 蓝, 透明度)
+        0.95 是 95% 不透明（稍微有一点透明效果）
+        这也叫"毛玻璃效果"的基础。
+    */
+
+    backdrop-filter: blur(00px);
+    /*
+        backdrop-filter: blur(10px) —— 背景模糊！
+        这是毛玻璃效果的关键。导航栏后面的内容会被模糊。
+        试试注释掉这一行，看看有什么不同。
+    */
+
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.0);
+    /*
+        box-shadow: 阴影效果。
+        语法：水平偏移 垂直偏移 模糊半径 颜色
+        - 0: 水平不偏移
+        - 2px: 向下偏移 2 像素
+        - 10px: 模糊半径 10 像素
+        - rgba(0,0,0,0.1): 10% 不透明度的黑色
+        这让导航栏看起来"浮"在页面上方。
+    */
+
+    z-index: 1000;
+    /*
+        z-index 控制元素的"层叠顺序"。
+        值越大越靠前（越靠近你的眼睛）。
+        1000 确保导航栏始终在最上层，不会被其他元素挡住。
+    */
+}
+
+/*
+    导航栏内部的容器，用于控制内容宽度和居中。
+    .nav-container 是 .navbar 里面的 div。
+    这种"容器模式"在网页设计中非常常用。
+*/
+.nav-container {
+    max-width: 1100px;
+    /*
+        max-width: 最大宽度 1100px。
+        在大屏幕上，内容不会无限制地拉伸，
+        而是保持在 1100px 以内，看起来更舒服。
+    */
+    margin: 0 auto;
+    /*
+        margin: 上下 左右
+        0 auto 表示：上下外边距为 0，左右自动分配。
+        "左右 auto" = 水平居中！
+        这是 CSS 中最常用的居中技巧之一。
+    */
+    padding: 5px 20px;
+    /* 上下 15px，左右 20px 的内边距 */
+    display: flex;
+    /*
+        display: flex; —— 弹性布局（Flexbox）
+        这是现代 CSS 布局的核心工具。
+        开启 flex 后，子元素会自动排成一行，
+        而且可以轻松控制对齐方式。
+    */
+    justify-content: space-between;
+    /*
+        让子元素两端对齐，中间平均分配空间。
+        Logo 在最左边，导航链接在最右边。
+    */
+    align-items: center;
+    /* 让子元素在垂直方向上居中对齐 */
+}
+
+/* Logo 样式 */
+.logo {
+    font-size: 1.2rem;
+    /*
+        rem 是相对于根元素(<html>)字体大小的单位。
+        默认情况下 1rem = 16px。
+        1.5rem = 24px。
+        使用 rem 的好处：用户可以调整浏览器字体大小，
+        整个页面会等比缩放。
+    */
+    font-weight: 700;
+    /* 700 = bold（粗体） */
+    color: #e3e3e3;
+    /* 浅色文字，和子页面导航栏一致 */
+    text-decoration: none;
+    /*
+        去掉下划线（<a> 标签默认有下划线）。
+        试试删掉这一行看看效果。
+    */
+}
+.logo-img {
+    width: 24px;               /* ← 就改这一个值控制大小 */
+    vertical-align: middle;    /* 和文字居中对齐 */
+    margin-right: 0px;
+}
+/* 导航链接的列表 */
+.nav-links {
+    list-style: none;
+    /* 去掉列表前的圆点 */
+    display: flex;
+    /* 让链接水平排列 */
+    gap: 30px;
+    /*
+        gap: 弹性布局中子元素之间的间距。
+        30px 的间距让每个导航项之间有足够的呼吸空间。
+        这是比较新的 CSS 属性（以前要用 margin 来做）。
+    */
+}
+
+/*
+    导航链接的样式。
+    .nav-links a 表示：选中 .nav-links 里面所有的 <a> 标签。
+    这叫"后代选择器"。
+*/
+.nav-links a {
+    text-decoration: none;
+    /* 去掉下划线 */
+    color: #e3e3e3;
+    /* 浅色文字，和子页面导航栏一致 */
+    font-weight: 700;
+    /* 加粗（用户要求加大加粗） */
+    font-size: 1.05rem;  /*字体大小（用户要求加大）*/
+    display: inline-block;            /* 让 transform 上浮效果对链接生效 */
+    transition: color 0.3s ease, transform 0.25s ease;
+    /*
+        transition: 过渡动画！
+        语法：属性 持续时间 缓动函数
+        - color: 对颜色变化做动画
+        - 0.3s: 动画持续 0.3 秒
+        - ease: 缓入缓出（开始和结束时慢，中间快）
+        当鼠标悬停时，颜色不会立刻变，而是在 0.3 秒内平滑过渡。
+    */
+}
+
+/*
+    :hover 是伪类选择器，表示"鼠标悬停时"。
+    当鼠标移到导航链接上，颜色变成蓝色。
+*/
+.nav-links a:hover {
+    transform: translateY(-2px);   /* 悬停时文字上浮，不再变色 */
+    font-weight: 700;              /* 悬停时加粗（和 Blog 页当前项一致的"扶起加粗"） */
+}
+
+/*
+    导航栏滚动后的状态。
+    当用户向下滚动超过 50px 时，
+    JavaScript 会给导航栏添加 .scrolled 类。
+    阴影变深，让人清楚地感知到导航栏是独立的一层。
+*/
+.navbar.scrolled {
+    background-color: rgba(255, 255, 255, 0.85);   /* 半透明白底 */
+    backdrop-filter: blur(20px);                    /* 毛玻璃模糊 */
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15);   /* 阴影 */
+}
+.navbar.scrolled .logo {
+    color: #000000;
+}
+.navbar.scrolled .nav-links a {
+    color: #3f3f3f;
+}
+
+/*
+    子页面导航栏（除首页外的其他页面）：
+    常驻不透明深色 #1a1a2e，不参与"透明→白色"的滚动变化。
+
+    注意：这段代码放在 .scrolled 规则【后面】，
+    因为选择器权重相同，后写的生效——
+    即使 JS 滚动时给导航栏加了 .scrolled 类，
+    solid 的深色样式也会胜出，页面看起来永远不变。
+*/
+.navbar.solid {
+    background-color: #000000;                     /* 纯黑，与首页一致 */
+    backdrop-filter: none;                          /* 关掉毛玻璃 */
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);     /* 和页面区分开 */
+    animation: none;                    /* 取消下落动画——下滑效果只在首页出现 */
+}
+.navbar.solid .logo {
+    color: #e3e3e3;
+}
+.navbar.solid .nav-links a {
+    color: #e3e3e3;
+}
+/* 当前所在页的导航高亮：Blog 页及其下属文章页使用 */
+.navbar.solid .nav-links a.nav-active {
+    color: #e3e3e3;
+    font-weight: 700;
+}
+/* =============================================
+   第三部分：英雄区域 (Hero Section)
+   用户第一眼看到的大横幅区域
+   ============================================= */
+
+.hero {
+    /*
+        vh 是视口高度单位。
+        1vh = 浏览器窗口高度的 1%。
+        100vh = 浏览器窗口的完整高度。
+        这样英雄区域始终占满整个屏幕！
+    */
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    /* 让内容在垂直方向上居中 */
+    justify-content: center;
+    /* 让内容在水平方向上居中 */
+    text-align: center;
+    /* 文字居中 */
+    padding: 80px 20px 40px;
+    /*
+        上边距 80px（给导航栏留空间，因为它 fixed 了）
+        左右 20px
+        下边距 40px
+    */
+
+    /*
+        CSS 渐变背景！
+        linear-gradient(方向, 颜色1, 颜色2)
+        从左上角到右下角，由白色渐变到浅蓝色。
+    */
+    position: relative;               /* ← 新增：为伪元素提供定位基准 */
+    overflow: hidden;                 /* ← 新增：防止伪元素超出圆角 */
+    background-color: #000000;       /* 纯黑背景（用户指定） */
+}
+
+/* （原 .hero::before 背景图虚化层已删除：首页背景改为纯黑，不再需要背景图） */
+.hero-content {
+    max-width: 700px;
+    /* 限制文字宽度，太宽不好读 */
+    position: relative;           /* ← 加这行 */
+    z-index: 1;                   /* ← 加这行，确保文字在背景上方 */
+    margin-top: -30px;      /* 文字块位置：负边距继续上移（30px → -30px，再上移 60px） */
+    margin-bottom: 40px;       /* 整个文字块往上移 60px */
+    margin-left: 0px;      /* 整个文字块往右移 200px */
+}
+
+
+/*
+    .hero 里的 <h1> 标签。
+    .hero h1 表示：选中 .hero 内的 h1。
+*/
+.hero h1 {
+    font-size: 54px;
+    /* 3rem ≈ 48px，很大很醒目 */
+    margin-bottom: 12px;
+    /* 和下面的内容保持间距 */
+    color: #ffffff;
+    /* 深蓝黑色 */
+}
+
+/*
+    .highlight 类——用于突出显示某些文字。
+    在 HTML 里，名字被 <span class="highlight"> 包裹，
+    所以它会变成蓝色。
+*/
+/*
+    定义一个动画，名字叫 fadeInUp。
+    这个动画会让元素从下方淡入。
+*/
+@keyframes reveal {
+    from {
+        opacity: 0;
+        transform: translateY(30px) scale(0.95);
+        /* scale(0.95) = 缩到 95% 大小 */
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+/*
+    Welcome 文字的浮现效果
+*/
+
+
+
+.hero-subtitle {
+    font-size: 1.2rem;
+    /* 约 19px */
+    color: #727171;
+    margin-bottom: 5px;
+    display: inline-block;          /* 让 transform 对行内元素生效 */
+    animation: reveal 1.5s ease forwards;
+    /*
+        fadeInUp  →  使用上面定义的动画
+        0.8s      →  持续 0.8 秒
+        ease      →  缓入缓出（先快后慢）
+        forwards  →  动画结束后停在最终状态（不要弹回去）
+    */
+}
+
+/* "Start" 文本：全站统一微软雅黑黑体 + 动态灰白渐变，网站入口感。
+   class="cursor-target"：悬停时触发瞄准光标锁定（功能九） */
+.hero-start {
+    position: absolute;      /* 固定在 hero 底部（接近页底） */
+    bottom: 60px;
+    left: 50%;
+    transform: translateX(-50%);
+    font-family: 'Microsoft YaHei', sans-serif;
+    font-size: 3.2rem;   /* 加大（用户要求） */
+    font-weight: 900;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    /* 灰白渐变：背景放大到 200% 宽，由 keyframes 驱动
+       background-position 左右流动，形成"动态变化"的 shimmer 效果 */
+    background: linear-gradient(90deg, #8a8a8a 0%, #ffffff 50%, #8a8a8a 100%);
+    background-size: 200% 100%;
+    animation: start-shimmer 3s ease-in-out infinite alternate;
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    user-select: none;
+}
+
+/* 灰白渐变在文字上左右流动（shimmer 效果） */
+@keyframes start-shimmer {
+    from { background-position: 0% 50%; }
+    to   { background-position: 100% 50%; }
+}
+
+/* 用户设置"减少动效"时，渐变停止流动 */
+@media (prefers-reduced-motion: reduce) {
+    .hero-start {
+        animation: none;
+    }
+}
+
+/* 按钮组 */
+.hero-buttons {
+    display: flex;
+    gap: 15px;
+    /* 两个按钮之间的间距 */
+    justify-content: center;
+    flex-wrap: wrap;
+    /*
+        flex-wrap: wrap; —— 当屏幕太窄时，按钮会自动换行。
+        这样在手机上按钮就不会被挤扁。
+    */
+}
+
+/* =============================================
+   第四部分：按钮样式
+   ============================================= */
+
+/*
+    所有按钮的基础样式。
+    .btn 类定义了按钮的通用外观。
+*/
+.btn {
+    /*
+        display: inline-block; —— 行内块元素。
+        它像行内元素一样可以和文字在同一行，
+        但又像块元素一样可以设置宽高和 padding。
+    */
+    display: inline-block;
+    padding: 12px 28px;
+    /* 上下 12px，左右 28px */
+    border-radius: 8px;
+    /* 圆角，8px 是比较现代感的角度 */
+    text-decoration: none;
+    font-weight: 600;
+    /* 半粗体 */
+    font-size: 1rem;
+    cursor: pointer;
+    /*
+        鼠标移到按钮上时，光标变成"手指"形状。
+        这暗示用户这个元素是可以点击的。
+    */
+    transition: all 0.3s ease;
+    /* 所有属性变化都用 0.3 秒过渡 */
+}
+
+/* 主要按钮（蓝色实心） */
+.btn-primary {
+    background-color: #2563eb;
+    color: white;
+    /* 白色文字配蓝色背景 */
+}
+
+.btn-primary:hover {
+    background-color: #1d4ed8;
+    /* 鼠标悬停时颜色深一点 */
+    transform: translateY(-2px);
+    /*
+        transform: translateY(-2px) —— 向上移动 2 像素！
+        这让按钮看起来像是"浮起来"了。
+        配合 shadow 使用效果更好。
+    */
+    box-shadow: 0 4px 12px rgba(37, 99, 235, 0.4);
+    /* 蓝色发光阴影 */
+}
+
+/* 次要按钮（白色边框） */
+.btn-secondary {
+    background-color: transparent;
+    /* 透明背景 */
+    color: #2563eb;
+    border: 2px solid #2563eb;
+    /* 蓝色边框 */
+}
+
+.btn-secondary:hover {
+    background-color: #2563eb;
+    color: white;
+    /* 悬停时变成蓝色实心 */
+    transform: translateY(-2px);
+}
+
+
+/* =============================================
+   第五部分：通用区块样式
+   ============================================= */
+
+/*
+   容器类——用于包裹内容并限制宽度。
+   几乎每个 section 都会用它。
+*/
+.container {
+    max-width: 1100px;
+    margin: 0 auto;
+    /* 水平居中 */
+    padding:  34px 20px;
+}
+
+/* 每个 section 的上下间距 */
+section {
+    padding: 60px 0px 60px;
+}
+
+/*
+    区块标题的统一样式。
+    所有 <h2 class="section-title"> 都长这样。
+*/
+.section-title {
+    font-size: 1.8rem;
+    text-align: center;
+    margin-bottom: 14px;
+    color: #ffffff;
+}
+
+/*
+    区块描述文字。
+*/
+.section-desc {
+    text-align: center;
+    color: #777;
+    margin-bottom: 50px;
+    font-size: 1.05rem;
+}
+
+
+/* =============================================
+   第六部分：关于我 (About Section)
+   ============================================= */
+
+
+
+.about-content {
+    display: flex;
+    gap: 50px;
+    /* 左边文字和右边信息卡片之间的间距 */
+    align-items: flex-start;
+    /* 顶部对齐 */
+}
+
+
+/*
+    右边信息卡片部分占 40% 宽度。
+*/
+
+/* =============================================
+   第九部分：（已删除）联系我胶囊
+   胶囊样式已随页脚改版移除（2026-08-21）
+   ============================================= */
+
+
+/* =============================================
+   第十部分：页脚 (Footer) —— 多列布局
+   仿 everen.blog：深色底 + 链接分组横向排列 + 底部版权行
+   ============================================= */
+
+.footer {
+    background-color: #000000;
+    /* 深色背景 */
+    color: #ccc;
+    /* 浅色文字 */
+}
+
+/* 底部版权行，用上边框和链接区分隔 */
+.footer-copy {
+    text-align: center;
+    font-size: 0.9rem;
+    border-top: 1px solid #333;
+    padding: 15px 0;
+}
+
+/* "联系我"在页脚里的容器 */
+.footer-contact {
+    padding: 30px 20px 20px;
+    text-align: center;
+}
+
+/* =============================================
+   第十八部分：Logo 循环 (LogoLoop)
+   仿 React Bits LogoLoop 组件（原生 JS 复刻，功能八）
+   首页页脚"联系我"标题下：技术栈图标无限横向滚动
+   ============================================= */
+
+.logoloop {
+    position: relative;               /* fade 遮罩的定位基准 */
+    width: 100%;
+    overflow: hidden;                 /* 超出容器的内容不可见 */
+    --logoloop-gap: 52px;             /* logo 间距（像素） */
+    --logoloop-logoHeight: 24px;      /* logo 大小（像素） */
+    --logoloop-fadeColor: #000000;    /* 两侧渐隐色 = 页脚底色，改背景色时同步改这里 */
+}
+
+.logoloop--scale-hover {
+    /* 放大 logo 需要额外空间，防止被上下裁剪 */
+    padding-top: calc(var(--logoloop-logoHeight) * 0.15);
+    padding-bottom: calc(var(--logoloop-logoHeight) * 0.15);
+}
+
+.logoloop__track {
+    display: flex;
+    width: max-content;               /* 轨道宽度 = 内容宽度，不换行 */
+    margin: 0 auto;                   /* 水平居中 */
+    will-change: transform;           /* 提示浏览器用 GPU 合成动画 */
+    user-select: none;
+}
+
+.logoloop__list {
+    display: flex;
+    align-items: center;
+    list-style: none;                 /* 去掉 <ul> 默认的圆点符号 */
+}
+
+.logoloop__item {
+    flex: 0 0 auto;
+    margin-right: var(--logoloop-gap);
+    font-size: var(--logoloop-logoHeight);
+    line-height: 1;
+}
+
+/* 每份列表末尾也留 gap，份与份之间间距均匀，循环才无缝 */
+.logoloop__item:last-child {
+    margin-right: var(--logoloop-gap);
+}
+
+.logoloop__node {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;                         /* 图标和文字之间的间距（emoji 项无影响） */
+    color: #c9c9c9;                   /* 浅灰文字，和导航栏链接一致 */
+    transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* SVG / 图片 logo：高度跟随 logoHeight，宽度自动保持比例 */
+.logoloop__item img {
+    height: var(--logoloop-logoHeight);
+    width: auto;
+    display: block;
+    object-fit: contain;
+    -webkit-user-drag: none;
+    pointer-events: none;             /* 悬停事件交给父级 li 统一处理 */
+    transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* 悬停放大：图文项只放大外层 span（图片和文字一起），
+   纯图片项（img 直接挂在 li 下）才单独放大 img，
+   避免图文项双重放大（1.2 × 1.2） */
+.logoloop--scale-hover .logoloop__item:hover .logoloop__node,
+.logoloop--scale-hover .logoloop__item:hover > img {
+    transform: scale(1.2);
+}
+
+.logoloop__link {
+    display: inline-flex;
+    align-items: center;
+    text-decoration: none;
+    border-radius: 4px;
+    transition: opacity 0.2s ease;
+}
+
+.logoloop__link:hover {
+    opacity: 0.8;
+}
+
+.logoloop__link:focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: 2px;
+}
+
+/* 左右两侧渐隐遮罩（pointer-events: none 让鼠标穿透，不挡滚动） */
+.logoloop--fade::before,
+.logoloop--fade::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    width: clamp(24px, 8%, 120px);
+    pointer-events: none;
+    z-index: 10;
+}
+
+.logoloop--fade::before {
+    left: 0;
+    background: linear-gradient(to right,
+        var(--logoloop-fadeColor) 0%, rgba(0, 0, 0, 0) 100%);
+}
+
+.logoloop--fade::after {
+    right: 0;
+    background: linear-gradient(to left,
+        var(--logoloop-fadeColor) 0%, rgba(0, 0, 0, 0) 100%);
+}
+
+/* 用户设置"减少动态效果"时：停止滚动、去掉过渡动画 */
+@media (prefers-reduced-motion: reduce) {
+    .logoloop__track {
+        transform: translate3d(0, 0, 0) !important;
+    }
+    .logoloop__node,
+    .logoloop__item img {
+        transition: none !important;
+    }
+}
+
+
+/* =============================================
+   第十一部分：响应式设计 (Responsive Design)
+   让网站在手机和平板上也能好看！
+
+   关键字 @media 表示"媒体查询"——
+   当屏幕宽度满足条件时，里面的样式就会生效。
+   ============================================= */
+
+/* 平板设备：屏幕宽度 ≤ 768px 时 */
+@media (max-width: 768px) {
+    /* 导航栏：让链接竖着排 */
+    .nav-links {
+        gap: 15px;
+        font-size: 0.85rem;
+    }
+
+    /* 大标题变小 */
+    .hero h1 {
+        font-size: 2rem;
+    }
+
+    /* 关于我区域：文字和信息卡片上下堆叠 */
+    .about-content {
+        flex-direction: column;
+        /* 从横向变为纵向 */
+    }
+
+    /* 技能卡片：4 列变 2 列 */
+    .skills-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    /* 项目卡片：3 列变 1 列 */
+    .projects-grid {
+        grid-template-columns: 1fr;
+    }
+
+    /* 区块标题字体变小 */
+    .section-title {
+        font-size: 1.8rem;
+    }
+}
+
+/* 手机设备：屏幕宽度 ≤ 480px 时 */
+@media (max-width: 480px) {
+    /* 导航栏内部也可以竖排 */
+    .nav-container {
+        flex-direction: column;
+        gap: 10px;
+    }
+
+    /* 标题进一步缩小 */
+    .hero h1 {
+        font-size: 1.6rem;
+    }
+
+    /* 技能卡片：2 列变 1 列 */
+    .skills-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* =============================================
+   第十二部分：文章列表页（仿 everen.blog 布局）
+   单列窄栏 + 标题/日期/标签/摘要 + 底部翻页
+   ============================================= */
+
+/* 导航栏右侧组：链接 + 搜索框排在一起 */
+.nav-right {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+/* 文章列表页容器：顶部留出导航栏空间 */
+.article-list-page {
+    padding-top: 80px;              /* 导航栏是 fixed，内容要往下让 */
+    background-color: #000000;    /* 纯黑，与首页一致 */
+    min-height: 100vh;            /* 短页面也铺满一屏黑，不露白色 body */
+}
+
+/*
+    单列窄栏 —— 布局的关键！
+    max-width 限宽 + margin 居中。
+    人眼扫读一行 60~80 个字符最舒服，太宽的网页读起来累。
+*/
+.article-list-container {
+    flex: 1;                      /* 在 flex 布局里占满右侧剩余空间 */
+    max-width: 800px;
+    margin: 0 auto;
+    padding: 20px;
+}
+
+/* 页面大标题（"在做"） */
+.page-title {
+    font-size: 2rem;
+    margin-bottom: 30px;
+    color: #e3e3e3;
+}
+
+/* 单篇文章：无边框，靠大间距分隔（仿 everen 的"留白分隔"） */
+.article-item {
+    margin-bottom: 48px;            /* ← 文章之间的垂直距离，调这里 */
+}
+
+.article-title a {
+    color: #e3e3e3;
+    text-decoration: none;
+    transition: color 0.3s ease;
+}
+
+.article-title a:hover {
+    color: #7ba3ff;
+}
+
+/* 日期 · 阅读时间那一行 */
+.article-meta {
+    font-size: 0.85rem;
+    color: #a0a0a0;
+    margin: 8px 0;
+}
+
+/* 标签胶囊 */
+.tag-chip {
+    display: inline-block;
+    background: rgba(255, 255, 255, 0.12);
+    color: #cccccc;
+    font-size: 0.8rem;
+    padding: 2px 10px;
+    border-radius: 12px;
+    margin-right: 8px;
+}
+
+/* 摘要 */
+.article-excerpt {
+    color: #c0c0c0;
+    margin-top: 12px;
+}
+
+/* 翻页条：左上一页、中页码、右下一页 */
+.pagination {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 60px;
+    border-top: 1px solid #333333;
+    padding-top: 20px;
+}
+
+.pagination-link {
+    text-decoration: none;
+    color: #7ba3ff;
+}
+
+.pagination-current {
+    color: #a0a0a0;
+}
+
+/* =============================================
+   第十三部分：左侧目录栏（仿 everen 文章页的"最近博文"侧栏）
+   ============================================= */
+
+/*
+    两栏布局：左侧目录 + 右侧文章列表。
+    align-items: flex-start 让侧栏不被拉伸成和文章一样高，
+    这样 sticky 定位才能正常工作。
+*/
+.blog-layout {
+    display: flex;
+    gap: 40px;
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 20px;
+    align-items: flex-start;
+}
+
+/*
+    左侧目录栏：
+    - 固定宽度 280px，flex-shrink: 0 防止被挤窄
+    - position: sticky —— 页面滚动时"粘"在屏幕上，目录始终可见
+    - 目录太长时自己滚动（配细滚动条）
+*/
+.blog-sidebar {
+    width: 280px;
+    flex-shrink: 0;
+    position: sticky;
+    top: 80px;                          /* 和顶部导航栏错开 */
+    max-height: calc(100vh - 100px);    /* 高度不超过一屏 */
+    overflow-y: auto;
+    background-color: #000000;          /* ← 纯黑，与首页一致 */
+    padding: 20px 16px;                 /* 内边距，让文字不贴边 */
+    border-radius: 10px;                /* 圆角，更像一块独立面板 */
+}
+
+/* 细滚动条（仿 everen 的 thin-scrollbar） */
+.blog-sidebar::-webkit-scrollbar {
+    width: 6px;
+}
+.blog-sidebar::-webkit-scrollbar-thumb {
+    background: #3a3f55;   /* 深色底上配深灰滚动条 */
+    border-radius: 3px;
+}
+
+/* 侧栏标题："最近博文" */
+.sidebar-title {
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: #e3e3e3;    /* 深色底上标题用浅灰 */
+    margin-bottom: 16px;
+}
+
+/*
+    "全部文章"链接：
+    大字加粗，平时虚线下划线透明（看不见），
+    悬停时虚线出现——everen 的做法。
+*/
+.sidebar-all-link {
+    display: inline-block;
+    font-size: 1.23rem;
+    font-weight: bold;
+    text-decoration: none;
+    color: #e3e3e3;                    /* 深色底上用浅灰 */
+    border-bottom: 1px dashed transparent;
+    transition: all 0.25s ease;
+    margin-bottom: 16px;
+}
+.sidebar-all-link:hover {
+    border-bottom-color: #7ba3ff;
+    color: #7ba3ff;
+}
+
+/* 年份分组标题（如 2026） */
+.year-heading {
+    font-size: 0.9rem;
+    color: #8a8fa3;    /* 深色底上年份用灰蓝，淡一档 */
+    margin: 20px 0 8px;
+}
+
+/* 文章标题列表 */
+.sidebar-list {
+    list-style: none;
+}
+.sidebar-list li {
+    margin-bottom: 6px;
+}
+.sidebar-list a {
+    display: block;
+    padding: 3px 8px;
+    border-radius: 6px;
+    text-decoration: none;
+    color: #e3e3e3;                     /* 深色底上用浅灰文字 */
+    font-size: 0.9rem;
+    transition: all 0.2s ease;
+}
+/* 悬停效果已删除（原 LineSidebar 靠近效果），
+   目录链接保持纯文字，高亮只靠下面 .active 规则 */
+/* 当前项（.active）：文本加粗 + 向上悬浮（与导航栏 hover 同款），
+   不再用蓝色字体/常驻方框标记（Q&A 61） */
+.sidebar-list a.active {
+    color: #e3e3e3;
+    font-weight: 700;
+    transform: translateY(-2px);
+}
+
+/* 手机端：隐藏目录栏（仿 everen，小屏只显示文章正文） */
+@media (max-width: 768px) {
+    .blog-sidebar {
+        display: none;
+    }
+}
+
+/* =============================================
+   第十四部分：文章详情页（一篇文章一个页面）
+   对应文件：article1.html、article2.html、article3.html
+   ============================================= */
+
+/*
+    文章正文容器。
+    和列表页一样是 800px 窄栏——一行 60~80 个字符最好读。
+*/
+.article-full {
+    flex: 1;                    /* 在 .blog-layout 里占满右侧剩余空间 */
+    max-width: 800px;
+    margin: 0 auto;
+    padding: 20px;
+}
+
+/* 文章页的大标题（比列表页的小标题大） */
+.article-full .article-title {
+    font-size: 2rem;
+    color: #e3e3e3;
+    margin-bottom: 10px;
+}
+
+/* ===== 正文排版 =====
+   行高 1.9、段落间距 1.2em，让长文读起来不累。
+*/
+.article-body {
+    margin-top: 24px;
+    color: #e3e3e3;
+    font-size: 1.05rem;
+    line-height: 1.9;
+}
+.article-body p {
+    margin-bottom: 1.2em;       /* 段落之间的间距 */
+}
+.article-body h2 {
+    margin: 1.5em 0 0.6em;      /* 小标题：上面留多、下面留少 */
+    color: #e3e3e3;
+}
+.article-body img {
+    max-width: 100%;            /* 图片不超出正文宽度 */
+    border-radius: 8px;
+}
+
+/* 返回"在做"列表的链接 */
+.back-link {
+    display: inline-block;
+    margin-top: 40px;
+    color: #7ba3ff;
+    text-decoration: none;
+}
+.back-link:hover {
+    text-decoration: underline;
+}
+
+/* =============================================
+   第十六部分：手风琴画廊（React Bits AccordionGallery 官方版）
+   转译自官方组件 CSS（JavaScript + CSS 变体，GSAP 驱动动画），
+   JS（script.js 功能七）负责动画与交互，本文件只负责静态样式。
+   CSS 变量对应官方 props：accentColor / overlayColor / textColor
+   / gap / radius / mediaSize，由 JS 按配置写入。
+   ============================================= */
+
+.accordion-gallery {
+    --ag-accent: #ffffff;
+    --ag-overlay: #060010;
+    --ag-text: #ffffff;
+    --ag-gap: 10px;
+    --ag-radius: 16px;
+    --ag-media-size: 320px;
+
+    display: flex;
+    flex-direction: row;
+    gap: var(--ag-gap);
+    width: 100%;
+    max-width: 100%;
+    height: 460px;                    /* JS 会按配置覆盖 */
+    perspective: 1400px;              /* 整行 3D 透视（官方版） */
+    perspective-origin: 50% 50%;
+}
+
+.accordion-gallery--vertical {
+    flex-direction: column;
+}
+
+/* ===== 每个面板 ===== */
+.ag-panel {
+    position: relative;
+    flex: 1 1 0;
+    min-width: 0;
+    min-height: 0;
+    overflow: hidden;
+    border-radius: var(--ag-radius);
+    cursor: pointer;
+    display: block;
+    text-decoration: none;
+    outline: none;
+    transform-style: preserve-3d;
+    transform-origin: center center;
+    background: #0a0713;
+    box-shadow: 0 10px 30px -18px rgba(0, 0, 0, 0.8);
+    will-change: flex-grow, transform;
+    -webkit-tap-highlight-color: transparent;
+}
+
+/* 键盘（Tab）聚焦时的可见焦点环 */
+.ag-panel:focus-visible {
+    box-shadow:
+        0 0 0 2px var(--ag-accent),
+        0 10px 30px -18px rgba(0, 0, 0, 0.8);
+}
+
+/* 图片窗口：裁掉超出面板的部分 */
+.ag-panel__frame {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+    border-radius: inherit;
+}
+
+/* 图片窗口：比面板宽，留出漂移空间；
+   去色（--ag-gray）和压暗（--ag-dim）由 GSAP 动画这两个 CSS 变量 */
+.ag-panel__media {
+    --ag-gray: 1;          /* 0 = 彩色，1 = 灰度 */
+    --ag-dim: 0.35;        /* 0 = 不压暗，0.35 = 压暗程度 */
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: var(--ag-media-size);
+    height: 100%;
+    filter: grayscale(var(--ag-gray));
+    will-change: transform, filter;
+}
+
+.accordion-gallery--vertical .ag-panel__media {
+    width: 100%;
+    height: var(--ag-media-size);
+}
+
+.ag-panel__media img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    user-select: none;
+    -webkit-user-drag: none;
+}
+
+/* 压暗层：底部渐变（保证标题可读）+ 按 --ag-dim 的整层压暗 */
+.ag-panel__overlay {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background:
+        linear-gradient(180deg, transparent 45%, color-mix(in srgb, var(--ag-overlay) 78%, transparent) 100%),
+        color-mix(in srgb, var(--ag-overlay) calc(var(--ag-dim, 0.35) * 100%), transparent);
+}
+
+/* ===== 标题（色条 + 文字）：浮现/隐藏由 GSAP 动画控制 ===== */
+.ag-panel__label {
+    position: absolute;
+    left: 20px;
+    bottom: 20px;
+    right: 20px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    pointer-events: none;
+    z-index: 2;
+}
+
+.ag-panel__bar {
+    flex: 0 0 auto;
+    width: 3px;
+    height: 26px;
+    border-radius: 3px;
+    background: var(--ag-accent);
+    opacity: 0;
+    box-shadow: 0 0 12px color-mix(in srgb, var(--ag-accent) 60%, transparent);
+}
+
+.ag-panel__text {
+    color: var(--ag-text);
+    font-family: inherit;
+    font-weight: 600;
+    font-size: clamp(1rem, 1.4vw, 1.4rem);
+    letter-spacing: 0.01em;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    opacity: 0;
+    text-shadow: 0 2px 14px rgba(0, 0, 0, 0.55);
+}
+
+/* 手机端（≤520px）：横排改竖排，每个面板是一条 */
+@media (max-width: 520px) {
+    .accordion-gallery {
+        flex-direction: column;
+        perspective: none;
+        height: auto !important;
+    }
+    .ag-panel {
+        min-height: 84px;
+        transform: none !important;
+    }
+    .accordion-gallery .ag-panel__media {
+        width: 100%;
+        height: var(--ag-media-size);
+    }
+}
+
+/* 用户系统设置"减少动效"时，去掉 will-change（JS 侧已把动画时长设为 0） */
+@media (prefers-reduced-motion: reduce) {
+    .ag-panel,
+    .ag-panel__media {
+        will-change: auto;
+    }
+}
+
+/* =============================================
+   第十七部分：关于页分级标题
+   "旅游 / 好玩的 / 好听的 / 好看的"四个分类区块
+   ============================================= */
+
+/* 每个分类区块：区块之间留出距离（第一个顶到最上面） */
+.about-section {
+    margin-top: 48px;
+    /* 点击目录跳转时，给顶部固定导航栏留出位置 */
+    scroll-margin-top: 80px;
+}
+.about-section:first-of-type {
+    margin-top: 0;
+}
+
+/* 分级标题：深色文字 + 主题蓝竖条，配浅色页面背景 */
+.about-section-title {
+    font-size: 1.5rem;
+    color: #e3e3e3;
+    margin-bottom: 20px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+.about-section-title::before {
+    content: '';
+    width: 4px;
+    height: 1.1em;
+    background: #7ba3ff;
+    border-radius: 2px;
+}
+
+/* 分类标题本身是指向子页面的链接 */
+.about-section-title a {
+    color: inherit;
+    text-decoration: none;
+    transition: color 0.25s ease;
+}
+.about-section-title a:hover {
+    color: #7ba3ff;
+}
+
+/* =============================================
+   第十九部分：瞄准光标（React Bits TargetCursor 官方版转译）
+   跟随鼠标的十字准星，悬停在带 class="cursor-target" 的元素上时
+   锁定为元素四周的瞄准框（动画由 GSAP 驱动，JS"功能九"）。
+   --tc-color：光标颜色（JS 按配置写入；mix-blend-mode: difference
+   会让光标经过之处自动反色，任何背景下都可见）。
+   ============================================= */
+
+.target-cursor-wrapper {
+    --tc-color: #ffffff;          /* 光标颜色（JS 可覆盖） */
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 0;
+    height: 0;
+    pointer-events: none;         /* 光标不拦截鼠标事件 */
+    z-index: 9999;                /* 永远在最上层 */
+    mix-blend-mode: difference;   /* 反色混合：黑底上看白、白底上看黑 */
+    transform: translate(-50%, -50%);
+}
+
+/* 中心的圆点 */
+.target-cursor-dot {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    width: 4px;
+    height: 4px;
+    background: var(--tc-color);
+    border-radius: 50%;
+    transform: translate(-50%, -50%);
+    will-change: transform;
+}
+
+/* 四角（准星框）：初始缩在中心，锁定时由 GSAP 飞向目标四角
+   （角大小 9px + 边框 2px，与 script.js 功能九 constants 保持一致；
+     缩小此处的 width/height/border 会同时缩小自然状态准星和锁定框的角） */
+.target-cursor-corner {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    width: 9px;
+    height: 9px;
+    border: 2px solid var(--tc-color);
+    will-change: transform;
+}
+
+/* 每个角只保留两条边，组成准星的四角 */
+.corner-tl {
+    transform: translate(-150%, -150%);
+    border-right: none;
+    border-bottom: none;
+}
+.corner-tr {
+    transform: translate(50%, -150%);
+    border-left: none;
+    border-bottom: none;
+}
+.corner-br {
+    transform: translate(50%, 50%);
+    border-left: none;
+    border-top: none;
+}
+.corner-bl {
+    transform: translate(-150%, 50%);
+    border-right: none;
+    border-top: none;
+}
+

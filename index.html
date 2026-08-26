@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<!--
+    ============================================
+    你的第一个网站 —— index.html
+    这是网站的主页，也是浏览器打开的第一个文件。
+    HTML (超文本标记语言) 负责定义网页的【结构】，
+    就像建房子的钢筋框架。
+    ============================================
+-->
+<html lang="zh-CN">
+<!-- lang="zh-CN" 告诉浏览器这个页面是中文内容 -->
+
+<head>
+    <!--
+        <head> 标签里的内容不会直接显示在页面上，
+        它负责告诉浏览器关于这个页面的【元信息】：
+        字符编码、页面标题、引入样式文件等。
+    -->
+
+    <!-- 设置字符编码为 UTF-8，这样才能正确显示中文 -->
+    <meta charset="UTF-8">
+
+    <!-- 让网页在手机上也能正确缩放显示 -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!--
+        页面标题：会显示在浏览器标签页上，
+        也会被搜索引擎用作搜索结果标题。
+        你可以把 "我的主页" 改成你自己的名字！
+    -->
+    <title>Welcome to My Site</title>
+
+    <!--
+        引入 CSS 样式文件。
+        rel="stylesheet" 表示这是一个样式表文件。
+        href 指向我们即将创建的 styles.css 文件。
+    -->
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+
+<body>
+    <!--
+        <body> 标签里的内容才是用户在浏览器中【真正看到】的部分。
+        所有可见的元素（文字、图片、按钮等）都写在这里。
+    -->
+
+    <!-- ==================== 导航栏 ==================== -->
+    <!--
+        <nav> 是语义化标签，表示"导航"区域。
+        语义化标签能让搜索引擎和屏幕阅读器更好地理解网页结构。
+    -->
+    <nav class="navbar">
+        <!--
+            class="navbar" 是一个 CSS 类名，
+            我们会在 styles.css 里通过它来美化导航栏。
+        -->
+        <div class="nav-container">
+            <!--
+                网站 Logo / 名字，通常在导航栏左侧。
+                你可以把 "MySite" 改成你喜欢的名字！
+            -->
+            <a href="index.html" class="logo cursor-target">
+                <img src="images/logo.svg" alt="logo" class="logo-img">
+                Jun-Hao's Blog
+            </a>
+            <!--
+                导航链接列表（仿 everen.blog 布局）：
+                链接指向各个页面（相对路径）
+            -->
+            <div class="nav-right">
+                <ul class="nav-links">
+                    <!-- cursor-target：悬停时触发瞄准光标锁定效果（功能九） -->
+                    <li><a href="index.html" class="cursor-target">首页</a></li>
+                    <li><a href="blog/blog.html" class="cursor-target">Blog</a></li>
+                    <li><a href="about_me/about.html" class="cursor-target">关于我</a></li>
+                    <li><a href="index.html#contact" class="cursor-target">联系我</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- ==================== 英雄区域 (Hero Section) ==================== -->
+    <!--
+        Hero 区域是网站的第一屏内容，通常是用户第一眼看到的部分，
+        用来给人留下深刻的第一印象。
+    -->
+    <section id="home" class="hero">
+        <!--
+            <section> 也是一个语义化标签，表示页面的一个"区块"。
+            id="home" 用于锚点导航和 JavaScript 操作。
+        -->
+        <div class="hero-content">
+            <!--
+                <h1> 是最高级别的标题，一个页面通常只有一个 <h1>。
+                这是整个页面最重要的文字，搜索引擎会重点看它。
+            -->
+            <h1 class="cursor-target">Jun-Hao's Blog</h1>
+            <!--
+                <p> 是段落标签，用于普通文本内容。
+                class="hero-subtitle" 是一个 CSS 类名，
+                我们会在 styles.css 里通过它来美化副标题。
+            -->
+
+            <p class="hero-subtitle">
+                去想全是问题，去做全是答案。
+            </p>
+
+        </div>
+
+        <!-- "Start" 文本：全站统一 Consolas 等宽字体 + 动态灰白渐变，
+             固定在 hero 底部（接近页底），
+             悬停时触发瞄准光标锁定效果（cursor-target） -->
+        <span class="hero-start cursor-target">Start</span>
+    </section>
+
+
+
+    <!-- ==================== 页脚（含联系我） ====================
+         "联系我"从独立区块移到这里，导航栏"联系我"锚点
+         （index.html#contact）继续指向本页脚的 id="contact"。 -->
+    <footer class="footer" id="contact">
+        <div class="container footer-contact">
+            <h2 class="section-title">联系我</h2>
+
+            <!-- Logo 循环（仿 React Bits LogoLoop 组件，原生 JS 复刻）：
+                 技术栈图标无限横向滚动，悬停暂停/放大，两侧渐隐。
+                 内容与参数在 js/script.js 的"功能八"配置区（ITEMS / OPTIONS）里修改。
+                 cursor-target：瞄准光标锁定在动态滚动的部分（功能九） -->
+            <div class="logoloop logoloop--horizontal logoloop--fade logoloop--scale-hover cursor-target"
+                 id="logoloop" role="region" aria-label="我使用的技术栈"></div>
+        </div>
+        <!--
+            id="current-year" 的元素会被 JavaScript 动态更新为当前年份。
+            这样每年都会自动显示正确的年份，不用手动改！
+        -->
+        <p class="footer-copy">© <span id="current-year">2024</span> Jun-Hao. </p>
+    </footer>
+
+    <!--
+        引入 JavaScript 文件。
+        注意：<script> 放在 <body> 的最底部，
+        这样页面 HTML 会先加载，然后才执行 JavaScript。
+        如果放在顶部，JS 可能会在 HTML 还没加载完时就执行，导致错误。
+    -->
+    <!-- 瞄准光标（React Bits TargetCursor 官方版转译，GSAP 驱动）：
+         跟随鼠标的十字准星，悬停在带 class="cursor-target" 的元素上会锁定为瞄准框；
+         配置在 js/script.js 的"功能九"（OPTIONS）里 -->
+    <div class="target-cursor-wrapper" id="target-cursor" aria-hidden="true">
+        <div class="target-cursor-dot"></div>
+        <div class="target-cursor-corner corner-tl"></div>
+        <div class="target-cursor-corner corner-tr"></div>
+        <div class="target-cursor-corner corner-br"></div>
+        <div class="target-cursor-corner corner-bl"></div>
+    </div>
+
+    <!-- GSAP 动画库（瞄准光标依赖，CDN 引入）——必须在 script.js 之前加载 -->
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3/dist/gsap.min.js"></script>
+    <script src="js/script.js"></script>
+</body>
+</html>
