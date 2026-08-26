@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<!--
+    第二篇文章 —— article2.html
+    结构和 article1.html 完全一样，改标题/日期/标签/正文即可。
+-->
+<html lang="zh-CN">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>第二篇文章 - Jun-Hao's Blog</title>
+    <link rel="stylesheet" href="../../css/styles.css">
+</head>
+
+<body>
+
+    <!-- ==================== 导航栏 ==================== -->
+    <nav class="navbar solid">
+        <div class="nav-container">
+            <a href="../../index.html" class="logo cursor-target">
+                <img src="../../images/logo.svg" alt="logo" class="logo-img">
+                Jun-Hao's Blog
+            </a>
+            <div class="nav-right">
+                <ul class="nav-links">
+                    <li><a href="../../index.html" class="cursor-target">首页</a></li>
+                    <li><a href="../blog.html" class="nav-active cursor-target">Blog</a></li>
+                    <li><a href="../../about_me/about.html" class="cursor-target">关于我</a></li>
+                    <li><a href="../../index.html#contact" class="cursor-target">联系我</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <main class="article-list-page">
+        <div class="blog-layout">
+
+            <!-- ===== 左侧目录栏（深色底）；本篇高亮的是第二篇 ===== -->
+            <aside class="blog-sidebar">
+                <div class="sidebar-title">最近博文</div>
+                <a href="../blog.html" class="sidebar-all-link cursor-target">全部文章</a>
+
+                <div class="sidebar-year-group">
+                    <h3 class="year-heading">2026</h3>
+                    <ul class="sidebar-list">
+                        <li><a href="article1.html" class="cursor-target">第一篇文章标题</a></li>
+                        <li><a href="article2.html" class="active cursor-target">第二篇文章标题</a></li>
+                        <li><a href="article3.html" class="cursor-target">第三篇文章标题</a></li>
+                    </ul>
+                </div>
+
+                <div class="sidebar-year-group">
+                    <h3 class="year-heading">2025</h3>
+                    <ul class="sidebar-list">
+                        <li><a href="#" class="cursor-target">一篇旧文章</a></li>
+                        <li><a href="#" class="cursor-target">另一篇旧文章</a></li>
+                    </ul>
+                </div>
+            </aside>
+
+            <!-- ===== 文章正文 ===== -->
+            <article class="article-full">
+
+                <!-- ★ 改成你的标题 ★ -->
+                <h1 class="article-title cursor-target">第二篇文章标题</h1>
+
+                <!-- ★ 改成真实的日期和阅读时长 ★ -->
+                <p class="article-meta">2026年7月28日 · 阅读需 8 分钟</p>
+
+                <div class="tag-chips">
+                    <span class="tag-chip">生活</span>
+                </div>
+
+                <!-- ★ 正文：内容由你自己设置 ★ -->
+                <div class="article-body">
+                    <p>（第一段：在这里写下你的正文内容……）</p>
+
+                    <h2>小标题一</h2>
+                    <p>（第二段：正文内容……）</p>
+
+                    <h2>小标题二</h2>
+                    <p>（第三段：正文内容……）</p>
+                </div>
+
+                <a href="../blog.html" class="back-link">← 返回 Blog 列表</a>
+
+            </article>
+
+        </div>
+    </main>
+
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3/dist/gsap.min.js"></script>
+        <!-- 瞄准光标（React Bits TargetCursor 官方版转译，GSAP 驱动）：
+         跟随鼠标的十字准星，悬停在带 class="cursor-target" 的元素上会锁定为瞄准框；
+         配置在 js/script.js 的"功能九"（OPTIONS）里 -->
+    <div class="target-cursor-wrapper" id="target-cursor" aria-hidden="true">
+        <div class="target-cursor-dot"></div>
+        <div class="target-cursor-corner corner-tl"></div>
+        <div class="target-cursor-corner corner-tr"></div>
+        <div class="target-cursor-corner corner-br"></div>
+        <div class="target-cursor-corner corner-bl"></div>
+    </div>
+<script src="../../js/script.js"></script>
+</body>
+</html>

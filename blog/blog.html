@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<!--
+    ============================================
+    Blog —— 文章列表页（由 doing.html 改名而来）
+    仿 everen.blog 的布局：
+    单列窄栏 + 每篇文章（标题 → 日期·阅读时间 → 标签 → 摘要）
+    + 底部翻页。文章之间用大间距分隔，无边框无卡片。
+    ============================================
+-->
+<html lang="zh-CN">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Blog - Jun-Hao's Blog</title>
+    <link rel="stylesheet" href="../css/styles.css">
+</head>
+
+<body>
+
+    <!--
+        ==================== 导航栏 ====================
+        注意 class 里多了 solid：
+        子页面的导航栏常驻不透明深色（#1a1a2e），
+        只有首页才用"透明→白色"的滚动效果。
+    -->
+    <nav class="navbar solid">
+        <div class="nav-container">
+            <a href="../index.html" class="logo cursor-target">
+                <img src="../images/logo.svg" alt="logo" class="logo-img">
+                Jun-Hao's Blog
+            </a>
+            <div class="nav-right">
+                <ul class="nav-links">
+                    <li><a href="../index.html" class="cursor-target">首页</a></li>
+                    <li><a href="blog.html" class="nav-active cursor-target">Blog</a></li>
+                    <li><a href="../about_me/about.html" class="cursor-target">关于我</a></li>
+                    <li><a href="../index.html#contact" class="cursor-target">联系我</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- ==================== 文章列表 ==================== -->
+    <!--
+        仿 everen.blog 的博客列表布局：
+        - 单列窄栏（800px），水平居中
+        - 每篇文章：标题 → 日期·阅读时间 → 标签 → 摘要
+        - <article> 是语义化标签，表示一篇独立的文章
+    -->
+    <main class="article-list-page">
+        <!--
+            两栏布局（仿 everen 文章页）：
+            左边是"最近博文"目录侧栏，右边是文章列表。
+        -->
+        <div class="blog-layout">
+
+            <!-- ===== 左侧目录栏（仿 everen 的"最近博文"侧栏） ===== -->
+            <aside class="blog-sidebar">
+                <div class="sidebar-title">最近博文</div>
+                <a href="blog.html" class="sidebar-all-link cursor-target">全部文章</a>
+
+                <div class="sidebar-year-group">
+                    <h3 class="year-heading">2026</h3>
+                    <ul class="sidebar-list">
+                        <li><a href="article/article1.html" class="cursor-target">第一篇文章标题</a></li>
+                        <li><a href="article/article2.html" class="cursor-target">第二篇文章标题</a></li>
+                        <li><a href="article/article3.html" class="cursor-target">第三篇文章标题</a></li>
+                    </ul>
+                </div>
+
+            </aside>
+
+            <!-- ===== 右侧文章列表 ===== -->
+            <div class="article-list-container">
+            <h1 class="page-title cursor-target">在做</h1>
+
+            <!-- ===== 第 1 篇文章 ===== -->
+            <article class="article-item">
+                <h2 class="article-title"><a href="article/article1.html">第一篇文章标题</a></h2>
+                <p class="article-meta">2026年8月10日 · 阅读需 5 分钟</p>
+                <div class="tag-chips">
+                    <span class="tag-chip">编程</span>
+                    <span class="tag-chip">学习</span>
+                </div>
+                <p class="article-excerpt">
+                    这里是文章的摘要文字，用一两句话介绍这篇文章讲什么，
+                    吸引读者点进标题阅读全文。
+                </p>
+            </article>
+
+            <!-- ===== 第 2 篇文章 ===== -->
+            <article class="article-item">
+                <h2 class="article-title"><a href="article/article2.html">第二篇文章标题</a></h2>
+                <p class="article-meta">2026年7月28日 · 阅读需 8 分钟</p>
+                <div class="tag-chips">
+                    <span class="tag-chip">生活</span>
+                </div>
+                <p class="article-excerpt">
+                    这里是第二篇文章的摘要文字……
+                </p>
+            </article>
+
+            <!-- ===== 第 3 篇文章 ===== -->
+            <article class="article-item">
+                <h2 class="article-title"><a href="article/article3.html">第三篇文章标题</a></h2>
+                <p class="article-meta">2026年7月15日 · 阅读需 3 分钟</p>
+                <div class="tag-chips">
+                    <span class="tag-chip">随笔</span>
+                    <span class="tag-chip">想法</span>
+                </div>
+                <p class="article-excerpt">
+                    这里是第三篇文章的摘要文字……
+                </p>
+            </article>
+
+            <!-- ===== 翻页（暂时只有 UI，页码以后接真实数据） ===== -->
+            <nav class="pagination">
+                <a href="#" class="pagination-link">← 上一页</a>
+                <span class="pagination-current">1 / 2</span>
+                <a href="#" class="pagination-link">下一页 →</a>
+            </nav>
+            </div>   <!-- 关闭 .article-list-container -->
+
+        </div>   <!-- 关闭 .blog-layout -->
+    </main>
+
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3/dist/gsap.min.js"></script>
+        <!-- 瞄准光标（React Bits TargetCursor 官方版转译，GSAP 驱动）：
+         跟随鼠标的十字准星，悬停在带 class="cursor-target" 的元素上会锁定为瞄准框；
+         配置在 js/script.js 的"功能九"（OPTIONS）里 -->
+    <div class="target-cursor-wrapper" id="target-cursor" aria-hidden="true">
+        <div class="target-cursor-dot"></div>
+        <div class="target-cursor-corner corner-tl"></div>
+        <div class="target-cursor-corner corner-tr"></div>
+        <div class="target-cursor-corner corner-br"></div>
+        <div class="target-cursor-corner corner-bl"></div>
+    </div>
+<script src="../js/script.js"></script>
+</body>
+</html>
